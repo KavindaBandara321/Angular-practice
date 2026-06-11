@@ -2,9 +2,11 @@
   <app-header />
   <main>
     <ul id="users">
-      <li>
-      <app-user />
+      <li *ngFor="let user of userDetails">
+        <app-user [user]="user" (select)="onUserSelected($event)" />
       </li>
+
     </ul>
+     <app-tasks [name]="selectedUser?.name" /> 
   </main>
 </header>

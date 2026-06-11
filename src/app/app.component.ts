@@ -1,12 +1,28 @@
 import { Component } from '@angular/core';
 import { HeaderComponent } from './header/header.component';
 import { UserComponent } from '../user/user.component';
+import { DUMMY_USERS } from '../dummy-users';
+import { NgIf, NgForOf, CommonModule } from "@angular/common";
+import { TasksComponent } from "./tasks/tasks.component";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [HeaderComponent,UserComponent],
+  imports: [HeaderComponent, UserComponent, TasksComponent, NgIf, NgForOf, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
-export class AppComponent {}
+export class AppComponent {
+
+  userDetails = DUMMY_USERS
+  selectedUserId?: string
+
+  get selectedUser() {  
+    return this.userDetails.find(user => user.id === this.selectedUserId);
+  }
+
+  onUserSelected(userId: string) {
+    this.selectedUserId = userId;
+    // console.log('Selected User ID:', userId);
+  }
+}

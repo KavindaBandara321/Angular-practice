@@ -5,8 +5,11 @@
       <li *ngFor="let user of userDetails">
         <app-user [user]="user" (select)="onUserSelected($event)" />
       </li>
-
     </ul>
-     <app-tasks [name]="selectedUser?.name" /> 
+    @if (selectedUser) {
+      <app-tasks [name]="selectedUser ? selectedUser.name : ''" /> 
+    } @else {
+      <p id="fallback">Please select a user to view their tasks.</p>
+    }
   </main>
 </header>
